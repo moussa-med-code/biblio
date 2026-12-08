@@ -1,59 +1,155 @@
-# Biblio
+﻿# Biblio
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.2.0.
+Application Angular de gestion de bibliothèque (liste et ajout de livres), avec une API mock JSON (`db.json`).
 
-## Development server
+## Fonctionnalités
 
-To start a local development server, run:
+- Afficher la liste des livres
+- Ajouter un nouveau livre via un formulaire réactif
+- Navigation entre les pages via le routeur Angular
 
-```bash
-ng serve
+## Stack technique
+
+- **Angular** 20 (standalone components)
+- **TypeScript**
+- **RxJS**
+- **Angular Router** (lazy loading de la feature `books`)
+- **HttpClient** (`withFetch`)
+- **json-server** (ou API compatible) pour servir `db.json`
+
+## Architecture du projet
+
+```text
+biblio/
+├── angular.json                 # Configuration Angular CLI / build / serve / test
+├── package.json                 # Dépendances et scripts npm
+├── db.json                      # Données mock (books, users, messages)
+├── public/                      # Assets statiques publics
+├── src/
+│   ├── index.html               # Point d'entrée HTML
+│   ├── main.ts                  # Bootstrap Angular (Application bootstrap)
+│   ├── styles.css               # Styles globaux
+│   └── app/
+│       ├── app.ts               # Composant racine (App)
+│       ├── app.html             # Template racine (header + router-outlet)
+│       ├── app.css              # Styles du composant racine
+│       ├── app.config.ts        # Configuration applicative (router, http, zone)
+│       ├── app.routes.ts        # Routes racines (lazy load vers books)
+│       ├── app.spec.ts          # Test unitaire du composant racine
+│       ├── core/                # Code transversal (partagé)
+│       │   ├── models/
+│       │   │   ├── book.model.ts      # Interface Book
+│       │   │   ├── category.model.ts  # Catégories (const + type)
+│       │   │   └── user.model.ts      # Modèle utilisateur
+│       │   ├── services/
+│       │   │   ├── book-service.ts      # Accès API livres (GET/POST)
+│       │   │   └── book-service.spec.ts # Test du service
+│       │   └── guards/
+│       │       ├── auth-guard.ts        # Guard d'authentification (squelette)
+│       │       └── auth-guard.spec.ts   # Test du guard
+│       ├── features/            # Fonctionnalités métier
+│       │   └── books/
+│       │       ├── books.routes.ts          # Routes de la feature books
+│       │       ├── books-list/
+│       │       │   ├── books-list.ts        # Liste des livres (Observable + AsyncPipe)
+│       │       │   ├── books-list.html      # Tableau des livres
+│       │       │   ├── books-list.css
+│       │       │   └── books-list.spec.ts
+│       │       └── new-book/
+│       │           ├── new-book.ts          # Formulaire réactif de création
+│       │           ├── new-book.html        # Template du formulaire
+│       │           ├── new-book.css
+│       │           └── new-book.spec.ts
+│       └── layouts/             # Composants de mise en page
+│           ├── header/          # En-tête + navigation
+│           ├── content/         # Conteneur de contenu (squelette)
+│           └── sidebar/         # Barre latérale (squelette)
+└── tsconfig*.json               # Configuration TypeScript
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Détails d'architecture
 
-## Code scaffolding
+### 1. Bootstrap & configuration
+- `src/main.ts` démarre l'application avec `App`.
+- `src/app/app.config.ts` enregistre les providers globaux :
+  - gestion des erreurs navigateur
+  - optimisation Zone.js (`eventCoalescing`)
+  - routeur (`provideRouter(routes)`)
+  - client HTTP (`provideHttpClient(withFetch())`)
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### 2. Routing
+- `app.routes.ts` :
+  - `''` -> redirection vers `books`
+  - `books` -> lazy loading de `features/books/books.routes.ts`
+- `features/books/books.routes.ts` :
+  - `''` -> `BooksList` (liste)
+  - `ajout` -> `NewBook` (formulaire d'ajout)
+
+### 3. Couche Core (transverse)
+- **Models** : contrats de données (`Book`, `Category`, `User`).
+- **Services** : `BookService` centralise les appels HTTP vers `http://localhost:3000/books`.
+- **Guards** : `auth-guard` présent comme base (à compléter selon besoin d'authentification).
+
+### 4. Couche Features (métier)
+- **books-list** : récupère les livres via `BookService.findAll()` et les affiche avec `AsyncPipe`.
+- **new-book** : construit un `FormGroup` (Reactive Forms) puis envoie le livre via `BookService.saveBook()`.
+
+### 5. Couche Layouts (UI structure)
+- **Header** : barre de navigation (`/books`, `/books/ajout`).
+- **Content/Sidebar** : composants de structure prêts pour extension.
+
+### 6. Données / API mock
+- `db.json` contient les collections `books`, `users`, `messages`.
+- Le service front consomme l'endpoint livres : `http://localhost:3000/books`.
+
+## Prérequis
+
+- Node.js (version LTS recommandée)
+- npm
+- Angular CLI (optionnel si utilisation via `npx`/scripts npm)
+- `json-server` pour l'API mock
+
+## Installation
 
 ```bash
-ng generate component component-name
+npm install
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Lancement en développement
+
+1. Démarrer l'API mock (dans un terminal) :
 
 ```bash
-ng generate --help
+npx json-server --watch db.json --port 3000
 ```
 
-## Building
-
-To build the project run:
+2. Démarrer l'application Angular (dans un autre terminal) :
 
 ```bash
-ng build
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+3. Ouvrir dans le navigateur :
 
-## Running unit tests
+- App : `http://localhost:4200/`
+- API mock : `http://localhost:3000/books`
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+## Scripts disponibles
 
-```bash
-ng test
-```
+- `npm start` : lance le serveur de développement Angular
+- `npm run build` : build de production
+- `npm run watch` : build en mode watch (développement)
+- `npm test` : exécute les tests unitaires
 
-## Running end-to-end tests
+## Endpoints utilisés (mock API)
 
-For end-to-end (e2e) testing, run:
+- `GET /books` : récupérer la liste des livres
+- `POST /books` : ajouter un livre
 
-```bash
-ng e2e
-```
+## Améliorations possibles
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Implémenter la suppression/modification d'un livre
+- Activer la validation du formulaire (validators)
+- Brancher le guard d'authentification et la gestion utilisateur
+- Gérer les erreurs UI (messages, états de chargement)
+- Ajouter un environnement Angular pour l'URL API

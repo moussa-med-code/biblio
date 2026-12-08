@@ -6,6 +6,255 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <style>
+    :root {
+      --primaire: #2f5bea;
+      --primaire-fonce: #1f3fb0;
+      --fond: #f3f5fb;
+      --carte: #ffffff;
+      --texte: #1e2333;
+      --gris: #6b7280;
+      --bordure: #e3e7f0;
+      --vert: #16a34a;
+      --orange: #ea8a0c;
+      --rouge: #dc2626;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--fond);
+      color: var(--texte);
+      line-height: 1.5;
+    }
+
+    /* ---------- En-tête ---------- */
+    header {
+      background: var(--primaire);
+      color: #fff;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header h1 { font-size: 1.4rem; }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 18px;
+      font-weight: 500;
+      opacity: .85;
+    }
+    nav a:hover { opacity: 1; text-decoration: underline; }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* ---------- Sections ---------- */
+    section {
+      background: var(--carte);
+      border: 1px solid var(--bordure);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(20, 30, 60, .05);
+    }
+    section h2 {
+      font-size: 1.2rem;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--bordure);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .num {
+      background: var(--primaire);
+      color: #fff;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .9rem;
+    }
+
+    /* ---------- Section 1 : formulaire ---------- */
+    .formulaire {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 24px;
+    }
+    .zone-photo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .apercu-photo {
+      width: 140px; height: 140px;
+      border-radius: 50%;
+      border: 2px dashed var(--bordure);
+      background: var(--fond);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gris);
+      font-size: .85rem;
+      text-align: center;
+    }
+    .btn-photo {
+      background: var(--fond);
+      border: 1px solid var(--bordure);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: .9rem;
+    }
+    .btn-photo:hover { background: #e6eaf5; }
+    .btn-photo input { display: none; }
+
+    .champs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .champ { display: flex; flex-direction: column; gap: 6px; }
+    .champ.large { grid-column: 1 / -1; }
+    label { font-weight: 600; font-size: .9rem; }
+    input[type="text"], input[type="email"], textarea {
+      padding: 10px 12px;
+      border: 1px solid var(--bordure);
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primaire);
+      box-shadow: 0 0 0 3px rgba(47, 91, 234, .15);
+    }
+    textarea { resize: vertical; min-height: 70px; }
+
+    .actions {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+    .btn {
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: none;
+      font-size: 1rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn-principal { background: var(--primaire); color: #fff; }
+    .btn-principal:hover { background: var(--primaire-fonce); }
+    .btn-secondaire { background: var(--fond); color: var(--texte); border: 1px solid var(--bordure); }
+
+    /* ---------- Tableaux ---------- */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+    }
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--bordure);
+    }
+    th {
+      background: var(--fond);
+      font-size: .85rem;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+      color: var(--gris);
+    }
+    tbody tr:hover { background: #f8f9fd; }
+    tr.actif { background: #eef2ff; }
+
+    .avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--primaire);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: .9rem;
+    }
+    .avatar.a2 { background: #9333ea; }
+    .avatar.a3 { background: #0891b2; }
+    .avatar.a4 { background: #db2777; }
+
+    .lien-action {
+      color: var(--primaire);
+      text-decoration: none;
+      font-weight: 600;
+      margin-right: 10px;
+      font-size: .9rem;
+    }
+    .lien-action.supprimer { color: var(--rouge); }
+
+    /* ---------- Section 3 : notes ---------- */
+    .fiche {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .fiche .avatar { width: 64px; height: 64px; font-size: 1.3rem; }
+    .fiche h3 { font-size: 1.1rem; }
+    .fiche p { color: var(--gris); font-size: .9rem; }
+    .moyenne {
+      margin-left: auto;
+      background: var(--fond);
+      border-radius: 10px;
+      padding: 10px 18px;
+      text-align: center;
+    }
+    .moyenne span { display: block; font-size: .8rem; color: var(--gris); }
+    .moyenne strong { font-size: 1.6rem; color: var(--primaire); }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: .8rem;
+      font-weight: 600;
+      color: #fff;
+    }
+    .badge.bien { background: var(--vert); }
+    .badge.moyen { background: var(--orange); }
+    .badge.faible { background: var(--rouge); }
+
+    footer {
+      text-align: center;
+      color: var(--gris);
+      font-size: .85rem;
+      padding: 20px;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 700px) {
+      .formulaire { grid-template-columns: 1fr; }
+      .champs { grid-template-columns: 1fr; }
+      nav a { margin-left: 0; margin-right: 14px; }
+      .moyenne { margin-left: 0; }
+    }
+  </style>
 </head>
 <body>
   <app-root></app-root>

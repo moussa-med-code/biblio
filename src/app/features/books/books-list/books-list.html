@@ -1,0 +1,83 @@
+  <main>
+    <section id="liste">
+      <h2><span class="num"></span> Liste des livres</h2>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr> 
+              <th>Titre</th>
+              <th>ISBN</th>
+              <th>Auteur</th>
+              <th>Categorie</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for(book of books$ |async ; track book.id ){
+              <tr>
+                  <td>
+                    {{book.title}}
+                  </td>
+                  <td>
+                    {{book.isbn}}
+                  </td>
+                  <td>
+                    {{book.author}}
+                  </td>
+                  <td>
+                    {{book.category}}
+                  </td>
+                  <td>
+                    <a href="#"> Supprimer </a>
+                  </td>
+              </tr>
+            }
+
+            <!-- @for(book of booksList  ; track book.id ){
+              <tr>
+                  <td>
+                    {{book.title}}
+                  </td>
+                  <td>
+                    {{book.isbn}}
+                  </td>
+                  <td>
+                    {{book.author}}
+                  </td>
+                  <td>
+                    {{book.category}}
+                  </td>
+                  <td>
+                    <a href="#"> Supprimer </a>
+                  </td>
+              </tr>
+
+            } -->
+
+            <!--tr *ngFor="let book of books$ |async ; track book.id">
+                  <td>
+                    {{book.title}}
+                  </td>
+                  <td>
+                    {{book.isbn}}
+                  </td>
+                  <td>
+                    {{book.author}}
+                  </td>
+                  <td>
+                    {{book.category}}
+                  </td>
+                  <td>
+                    <a href="#"> Supprimer </a>
+                  </td>
+              </tr -->
+
+            
+
+          </tbody>
+        </table>
+        </div>
+    </section>
+
+  </main>

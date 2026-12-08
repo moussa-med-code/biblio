@@ -40,3 +40,14 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Outils IA / génération locale (non nécessaires au projet)
+.agents/
+.claude/
+.opencode/
+graphify-out/
+
+# Fichiers d'environnement locaux
+.env
+.env.*
+!.env.example

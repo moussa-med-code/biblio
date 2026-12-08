@@ -1,0 +1,41 @@
+<h1> Nouveau livre </h1>
+
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <table border="0">
+        <tr>
+            <td><label>Titre <input formControlName="title" /></label></td>
+        </tr>  
+        <tr>
+            <td> <label>Auteur <input formControlName="author" /></label></td>            
+        </tr> 
+        <tr>
+            <td><label>ISBN <input formControlName="isbn" placeholder="978-2-07-036002-4" /></label> </td>            
+        </tr> 
+        <tr>
+            <td>  <label>Année <input type="number" formControlName="year" /></label></td>            
+        </tr> 
+        <tr>
+            <td>
+            <label>Catégorie
+                <select formControlName="category">
+                @for (c of categories; track c) { <option [value]="c">{{ c }}</option> }
+                </select>
+            </label>
+            </td>            
+        </tr>  
+        <tr>
+            <td>
+                <label><input type="checkbox" formControlName="available" /> Disponible</label>
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                <button type="submit"  >Enregistrer</button>
+                <a routerLink="/books">Annuler</a>
+            </td>
+        </tr>
+    </table>
+  
+    
+</form>
