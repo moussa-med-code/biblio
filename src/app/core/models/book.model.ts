@@ -1,7 +1,7 @@
 import { Category } from "./category.model";
 
 export interface Book{
-    id: number;
+    id: any;
   title: string;
   author: string;
   isbn: string;

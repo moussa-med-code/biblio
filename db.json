@@ -1,7 +1,7 @@
 {
   "books": [
     {
-      "id": 1,
+      "id": "1",
       "title": "Clean Code",
       "author": "Robert C. Martin",
       "isbn": "978-0132350884",
@@ -14,7 +14,7 @@
       ]
     },
     {
-      "id": 2,
+      "id": "2",
       "title": "Le Petit Prince",
       "author": "Antoine de Saint-Exupéry",
       "isbn": "978-2070612758",
@@ -26,7 +26,7 @@
       ]
     },
     {
-      "id": 3,
+      "id": "3",
       "title": "L'Étranger",
       "author": "Albert Camus",
       "isbn": "978-2070360024",
@@ -39,7 +39,7 @@
       ]
     },
     {
-      "id": 4,
+      "id": "4",
       "title": "Sapiens",
       "author": "Yuval Noah Harari",
       "isbn": "978-2226257017",
@@ -51,7 +51,7 @@
       ]
     },
     {
-      "id": 5,
+      "id": "5",
       "title": "Une brève histoire du temps",
       "author": "Stephen Hawking",
       "isbn": "978-2081211476",
@@ -69,7 +69,7 @@
       "year": 2026,
       "category": "Informatique",
       "available": true,
-      "id": 6
+      "id": "6"
     },
     {
       "title": "test3",
@@ -78,16 +78,17 @@
       "year": 2026,
       "category": "Informatique",
       "available": true,
-      "id": 7
+      "id": "7"
     }
   ],
   "users": [
     {
-      "id": 1,
+      "id": "1",
       "email": "admin@biblio.fr",
       "password": "admin123",
       "name": "Admin"
     }
   ],
-  "messages": []
+  "messages": [],
+  "$schema": "./node_modules/json-server/schema.json"
 }

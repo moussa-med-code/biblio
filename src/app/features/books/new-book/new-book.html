@@ -1,4 +1,8 @@
-<h1> Nouveau livre </h1>
+@if(isEdit){
+  <h1> Modifier livre </h1>
+}@else{
+  <h1> Nouveau livre </h1>
+}
 
 <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
     <table border="0">
@@ -12,11 +16,11 @@
             <td><label>ISBN <input formControlName="isbn" placeholder="978-2-07-036002-4" /></label> </td>            
         </tr> 
         <tr>
-            <td>  <label>Année <input type="number" formControlName="year" /></label></td>            
+            <td>  <label>Annee <input type="number" formControlName="year" /></label></td>            
         </tr> 
         <tr>
             <td>
-            <label>Catégorie
+            <label>Categorie
                 <select formControlName="category">
                 @for (c of categories; track c) { <option [value]="c">{{ c }}</option> }
                 </select>

@@ -29,7 +29,8 @@
                     {{book.category}}
                   </td>
                   <td>
-                    <a href="#"> Supprimer </a>
+                    <a [routerLink]="['/books/edit', book.id]"> Modifier </a>
+                    <a href="#" (click)="deleteBook(book.id); $event.preventDefault()"> Supprimer </a>
                   </td>
               </tr>
             }

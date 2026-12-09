@@ -2,11 +2,12 @@ import { Component, inject, OnInit } from '@angular/core';
 import { filter, Observable } from 'rxjs';
 import { Book } from '../../../core/models/book.model';
 import { BookService } from '../../../core/services/book-service';
-import { AsyncPipe, NgForOf } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-books-list',
-  imports: [AsyncPipe, NgForOf],
+  imports: [AsyncPipe, RouterModule],
   templateUrl: './books-list.html',
   styleUrl: './books-list.css',
 })
@@ -19,7 +20,7 @@ export class BooksList implements OnInit {
   bookService:BookService =inject(BookService);
 
   ngOnInit(){
-    this.books$ = this.bookService.findAll();
+    this.loadBooks();
 
     /*this.bookService.findAll().subscribe({
        next : data  => {
@@ -32,6 +33,21 @@ export class BooksList implements OnInit {
        } 
     });*/
     
+  }
+
+  loadBooks(){
+    this.books$ = this.bookService.findAll();
+  }
+
+  deleteBook(id:number){
+    this.bookService.deleteBook(id).subscribe({
+      next: ()=>{
+        this.loadBooks();
+      },
+      error: err=>{
+        console.log('erreur '+ err);
+      }
+    });
   }
 
 }
